@@ -32,9 +32,10 @@ export default function NeighborhoodCard({
       initial={{ opacity: 0, x: isLeft ? -20 : 20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.5 }}
-      className="bg-white rounded-xl shadow-lg overflow-hidden"
+      whileHover={{ scale: 1.02, y: -4 }}
+      className="bg-white rounded-xl shadow-lg overflow-hidden group transition-shadow duration-300 hover:shadow-2xl"
     >
-      <div className="relative h-48 bg-gradient-to-br from-gray-100 to-gray-200">
+      <div className="relative h-48 bg-gradient-to-br from-gray-100 to-gray-200 overflow-hidden">
         {image && !imageError ? (
           <>
             {imageLoading && (
@@ -46,7 +47,7 @@ export default function NeighborhoodCard({
               src={image}
               alt={neighborhood}
               fill
-              className="object-cover"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
               onLoad={() => setImageLoading(false)}
               onError={() => {
                 setImageError(true);
